@@ -116,20 +116,18 @@ main {
 }
 
 .placeholder {
-    flex: 1 1 380ox;
-    aspect-ratio: 4 / 3;
-    border: 2px dashed #9E9E9E;
-    background: #F2F2F2;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555555;
-    font-size: 15px;
-    text-align: center;
-    padding: 16px;
+  flex: 1 1 380px;
+  aspect-ratio: 4 / 3;
+  background: #F2F2F2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555555;
+  font-size: 15px;
+  text-align: center;
+  padding: 16px;
 }
-
 /* --------- Botões --------- */
 .btn-primary {
     display: inline-block;
@@ -198,7 +196,7 @@ main {
 }
 
 /* ---------- Ingressos (#ingressos) ---------- */
-#ingressos {
+#ingresso {
     margin-top: 32px;
     border: 2px solid #1F1F1F;
     border-radius: 12px;
@@ -266,4 +264,33 @@ main {
     font-weight: 600;
     text-decoration: none;
     padding: 10px 0;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    border-top: 1px solid #BDBDBD;
+    margin-top: 64px;
+}
+
+footer p {
+ max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  font-size: 14px;
+  color: #555555;
+}
+
+footer a {
+  color: #1F1F1F;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 640px) {
+  #hero h1 {
+    font-size: 32px;
+  }
+
+  #contagem span {
+    font-size: 28px;
+  }
 }
