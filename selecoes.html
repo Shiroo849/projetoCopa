@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selecoes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="selecoes.css">
+    
+</head>
+<body>
+
+<main>
+    <h1>Seleções classificadas</h1>
+    <p>32 vagas no total. A lista cresce conforme as eliminatórias e a repescagem terminam</p>
+
+    <section class="filtros"
+    <div class="botoes" id="botoes">
+        <button class="chip ativo" data-conf="Todas">Todas</button>
+        <button class="chip" data-conf="AFC">AFC</button>
+        <button class="chip" data-conf="CAF">CAF</button>
+        <button class="chip" data-conf="Concacaf">Concacaf</button>
+        <button class="chip" data-conf="Conmebol">Conmebol</button>
+        <button class="chip" data-conf="OFC">OFC</button>
+        <button class="chip" data-conf="UEFA">UEFA</button>
+    </div>
+
+    <label for="busca">Buscar seleção</label>
+    <input type="text" id="busca" placeholder="Digite umm nome">
+    <p id="contador">Mostrando 0 seleções</p>
+    </section>
+
+    <section id="grade" class="grade"></section>
+</main>
+    
+</body>
+</html>
