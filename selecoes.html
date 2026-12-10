@@ -5,10 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Selecoes</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="selecoes.css">
     
 </head>
 <body>
+
+<header>
+    <div>
+      <a href="#">Copa Feminina 2027</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#">Início</a></li>
+          <li><a href="#" aria-current="page">Seleções</a></li>
+          <li><a href="#">Sedes</a></li>
+          <li><a href="#">Jogos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
 <main>
     <h1>Seleções classificadas</h1>
@@ -26,12 +39,79 @@
     </div>
 
     <label for="busca">Buscar seleção</label>
-    <input type="text" id="busca" placeholder="Digite umm nome">
-    <p id="contador">Mostrando 0 seleções</p>
-    </section>
+    <div class="busca-linha">
+         <input type="text" id="busca" placeholder="Digite um nome">
+         <p id="contador">Mostrando 0 seleções</p>
+    </div>
+</section>
 
-    <section id="grade" class="grade"></section>
+<section id="grade" class ="grade"></section>
 </main>
+
+ <footer>
+    <p>
+        Fontes dos Dados
+        <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA</a>
+        <a href="https://www.cbf.com.br" target="_blank" rel="noopener noreferrer">CBF</a>
+    </p>
+  </footer>
+
+<script>
+     const selecoes = [
+    { nome: "Brasil", confederacao: "Conmebol", bandeira: "Web/img/brazuka.webp" },
+    { nome: "Japão", confederacao: "AFC", bandeira: "Web/img/japaão.webp" },
+    { nome: "Nigéria", confederacao: "CAF", bandeira: "Web/img/nigeria.webp" },
+    { nome: "Estados Unidos", confederacao: "Concacaf", bandeira: "Web/img/eua.webp" },
+    { nome: "Nova Zelândia", confederacao: "OFC", bandeira: "Web/img/NZ.webp" },
+    { nome: "Espanha", confederacao: "UEFA", bandeira: "Web/img/spain.webp" },
+    { nome: "Inglaterra", confederacao: "UEFA", bandeira: "Web/img/england.webp" },
+    { nome: "Argentina", confederacao: "Conmebol", bandeira: "Web/img/argentina.webp" }
+  ];
+
+  let confAtual = "Todas";
+
+  const grade = document.getElementById("grade");
+  const busca = document.getElementById("busca");
+  const contador = document.getElementById("contador");
+
+  function render() {
+    const texto = busca.value.trim().toLowerCase();
+
+    const lista = selecoes.filter(s =>
+      (confAtual === "Todas" || s.confederacao === confAtual) &&
+      s.nome.toLowerCase().includes(texto)
+    );
+
+    grade.innerHTML = lista.map(s => `
+      <article class="card">
+        <div class="bandeira">
+          ${s.bandeira
+            ? `<img src="${s.bandeira}" alt="Bandeira de ${s.nome}">`
+            : "Bandeira ou sigla"}
+        </div>
+        <h3>${s.nome}</h3>
+        <small>${s.confederacao}</small>
+      </article>
+    `).join("");
+
+    contador.textContent = `Mostrando ${lista.length} seleções`;
+  }
+
+  document.getElementById("botoes").addEventListener("click", e => {
+    const botao = e.target.closest(".chip");
+    if (!botao) return;
+    document.querySelector(".chip.ativo").classList.remove("ativo");
+    botao.classList.add("ativo");
+    confAtual = botao.dataset.conf;
+    render();
+  });
+
+  busca.addEventListener("input", render);
+
+  render();
+
+</script>
     
+
 </body>
 </html>
