@@ -1,18 +1,23 @@
 /* ===================================================
-    Copa Feminina 2027 - Wireframe visual
-    Fonte: Inter · Paleta: Branco e Cinzas
+    Copa Feminina 2027 - Tema verde e amarelo
    =================================================== */
 
+:root {
+    --verde: #0B6B3A;
+    --verde-escuro: #084D2A;
+    --amarelo: #FFD23F;
+    --creme: #F7F5EC;
+    --texto: #1F1F1F;
+    --cinza: #555555;
+}
 
-/* --------- Reset --------- */ 
-
+/* --------- Reset --------- */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Acessibilidade: texto só para leitores de tela */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -24,16 +29,17 @@
     border: 0;
 }
 
-body { 
+body {
     font-family: 'Inter', system-ui, sans-serif;
-    color: #1F1F1F;
+    color: var(--texto);
     background: #FFFFFF;
     line-height: 1.5;
 }
 
 /* --------- Header --------- */
 header {
-    border-bottom: 1px solid #BDBDBD;
+    background: var(--verde);
+    border-bottom: 4px solid var(--amarelo);
 }
 
 header > div {
@@ -50,7 +56,7 @@ header > div {
 header > div > a {
     font-weight: 700;
     font-size: 20px;
-    color: #1F1F1F;
+    color: #FFFFFF;
     text-decoration: none;
     padding: 10px 0;
 }
@@ -65,12 +71,17 @@ nav ul {
 nav a {
     display: inline-block;
     padding: 12px 14px;
-    color: #1F1F1F;
+    color: #FFFFFF;
     text-decoration: none;
+}
+
+nav a:hover {
+    color: var(--amarelo);
 }
 
 nav a[aria-current="page"] {
     font-weight: 700;
+    color: var(--amarelo);
     text-decoration: underline;
     text-underline-offset: 6px;
 }
@@ -80,6 +91,15 @@ main {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 24px;
+}
+
+main > h1 {
+    margin-top: 48px;
+    margin-bottom: 8px;
+    font-size: 40px;
+    color: var(--verde-escuro);
+    border-left: 8px solid var(--amarelo);
+    padding-left: 16px;
 }
 
 /* --------- Hero --------- */
@@ -98,9 +118,21 @@ main {
     gap: 16px;
 }
 
+#hero > div:first-child > p:first-child {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--amarelo);
+    color: var(--verde-escuro);
+    font-weight: 700;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+}
+
 #hero h1 {
     font-size: 48px;
     line-height: 1.1;
+    color: var(--verde-escuro);
 }
 
 #hero > div:first-child > p {
@@ -116,43 +148,68 @@ main {
 }
 
 .placeholder {
-  flex: 1 1 380px;
-  aspect-ratio: 4 / 3;
-  background: #F2F2F2;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #555555;
-  font-size: 15px;
-  text-align: center;
-  padding: 16px;
+    flex: 1 1 380px;
+    aspect-ratio: 4 / 3;
+    border: none;
+    background: transparent;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    color: #555555;
+    font-size: 15px;
+    text-align: center;
+    padding: 16px;
 }
+
+.placeholder img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 0;
+}
+
 /* --------- Botões --------- */
 .btn-primary {
     display: inline-block;
     padding: 14px 22px;
-    background: #1F1F1F;
+    background: var(--verde);
     color: #FFFFFF;
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--verde-escuro);
 }
 
 .btn-outline {
     display: inline-block;
     padding: 14px 22px;
-    border: 2px solid #1F1F1F;
-    color: #1F1F1F;
+    border: 2px solid var(--verde);
+    color: var(--verde);
     text-decoration: none;
     border-radius: 8px;
     font-weight: 600;
     background: transparent;
+    transition: background 0.2s, color 0.2s;
 }
 
-/* --------- Contagem Regressiva (#contagem) --------- */
+.btn-outline:hover {
+    background: var(--verde);
+    color: #FFFFFF;
+}
+
+/* --------- Contagem regressiva --------- */
 #contagem {
-    background: #F2F2F2;
+    background: var(--verde);
+    color: #FFFFFF;
     border-radius: 12px;
     padding: 32px 24px;
     display: flex;
@@ -173,32 +230,37 @@ main {
     justify-content: center;
 }
 
-#contagem > div > div{
+#contagem > div > div {
     background: #FFFFFF;
-    border: 1px solid #BDBDBD;
+    color: var(--texto);
+    border-bottom: 4px solid var(--amarelo);
+    border-radius: 8px;
     padding: 16px 20px;
-    min-width: 88px;
+    min-width: 96px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
     align-items: center;
 }
 
-#contagem span {
-    font-size: 24px;
-    font-weight: 700;
+#contagem strong {
+    font-size: 32px;
+    line-height: 1.1;
 }
 
-#contagem > div > span:last-child {
+#contagem small {
     font-size: 14px;
-    font-weight: 400;
-    color: #555555;
+    color: var(--cinza);
 }
 
-/* ---------- Ingressos (#ingressos) ---------- */
+#contagem > p {
+    font-size: 14px;
+    color: #E6F2EA;
+}
+
+/* --------- Ingressos --------- */
 #ingresso {
     margin-top: 32px;
-    border: 2px solid #1F1F1F;
+    border: 2px solid var(--verde);
     border-radius: 12px;
     padding: 28px 24px;
     display: flex;
@@ -212,19 +274,20 @@ main {
     flex: 1 1 420px;
     display: flex;
     flex-direction: column;
-    gap: 8px
+    gap: 8px;
 }
 
 #ingressos h2 {
     font-size: 26px;
+    color: var(--verde-escuro);
 }
 
 #ingressos p {
     font-size: 16px;
-    color: #444444
+    color: #444444;
 }
 
-/* ---------- Explore a Copa (#explore) ---------- */
+/* --------- Explore a Copa --------- */
 #explore {
     padding: 56px 0 0;
     display: flex;
@@ -234,6 +297,7 @@ main {
 
 #explore > h2 {
     font-size: 28px;
+    color: var(--verde-escuro);
 }
 
 #explore > div {
@@ -243,12 +307,20 @@ main {
 }
 
 #explore article {
-    border: 1px solid #BDBDBD;
+    background: var(--creme);
+    border-left: 6px solid var(--verde);
     border-radius: 12px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+#explore article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 #explore h3 {
@@ -259,141 +331,131 @@ main {
     color: #444444;
 }
 
-#explore article a{
-    color: #1F1F1F;
-    font-weight: 600;
+#explore article a {
+    color: var(--verde);
+    font-weight: 700;
     text-decoration: none;
     padding: 10px 0;
 }
 
-/* ---------- Footer ---------- */
-footer {
-    border-top: 1px solid #BDBDBD;
-    margin-top: 64px;
-}
-
-footer p {
- max-width: 1200px;
-  margin: 0 auto;
-  padding: 24px;
-  font-size: 14px;
-  color: #555555;
-}
-
-footer a {
-  color: #1F1F1F;
-}
-
-/* ---------- Responsivo ---------- */
-@media (max-width: 640px) {
-  #hero h1 {
-    font-size: 32px;
-  }
-
-  #contagem span {
-    font-size: 28px;
-  }
-}
-
-@media (max-width: 900px) {
-    .grade-sedes { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 520px) {
-    .grade-sedes { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 900px) {
-    .jogos-layout { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 520px) {
-    .placar { grid-template-columns: 1fr; }
-}
-
-/* ---------- Seleções Classificadas ---------- */
-
+/* --------- Seleções --------- */
 .filtros {
-  background: #f2f2f2;
-  border-radius: 12px;
-  padding: 16px;
-  margin: 24px 0;
+    background: var(--creme);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 24px 0;
 }
 
-.botoes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
 
 .chip {
-  padding: 6px 14px;
-  border: 2px solid #1f1f1f;
-  border-radius: 999px;
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-}
-.chip.ativo { background: #1f1f1f; color: #fff; }
-
-#busca {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  padding: 8px 12px;
-  border: 1px solid #aaa;
-  border-radius: 6px;
+    padding: 6px 14px;
+    border: 2px solid var(--verde);
+    border-radius: 999px;
+    background: #FFFFFF;
+    color: var(--verde);
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
 }
 
-.grade {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 16px;
+.chip:hover {
+    background: #E6F2EA;
 }
 
-.card {
-  border: 1px solid #ccc;
-  border-radius: 12px;
-  padding: 16px;
+.chip.ativo {
+    background: var(--verde);
+    color: #FFFFFF;
 }
-
-.card .bandeira {
-  aspect-ratio: 4 / 3;
-  border: 2px dashed #9e9e9e;
-  background: #f2f2f2;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.card .bandeira img { width: 100%; height: 100%; object-fit: cover; }
-
-.card h3 { margin: 12px 0 4px; }
-.card small { color: #555; }
 
 .filtros label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px;
-  font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .busca-linha {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+#busca {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    padding: 8px 12px;
+    border: 1px solid #AAAAAA;
+    border-radius: 6px;
+}
+
+#busca:focus {
+    outline: 3px solid var(--amarelo);
+    border-color: var(--verde);
 }
 
 #contador {
-  margin: 0;
+    margin: 0;
+    font-weight: 600;
+    color: var(--verde-escuro);
+}
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.card {
+    border: 1px solid #DDDDDD;
+    border-top: 4px solid var(--verde);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card .bandeira {
+    aspect-ratio: 4 / 3;
+    background: #F2F2F2;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.card .bandeira img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 14px 0 4px;
+    font-size: 18px;
+}
+
+.card small {
+    color: var(--cinza);
 }
 
 /* --------- Sedes --------- */
-
-main > h1 {
-    margin-top: 48px;
-    margin-bottom: 8px;
-}
-
 .grade-sedes {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -402,9 +464,32 @@ main > h1 {
 }
 
 .card-sede {
-    border: 1px solid #BDBDBD;
+    border: 1px solid #DDDDDD;
     border-radius: 12px;
     overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-sede:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.foto-sede {
+    aspect-ratio: 16 / 9;
+    background: #F2F2F2;
+    border-bottom: 4px solid var(--amarelo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.foto-sede img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .info-sede {
@@ -416,6 +501,7 @@ main > h1 {
 
 .info-sede h2 {
     font-size: 18px;
+    color: var(--verde-escuro);
 }
 
 .info-sede p {
@@ -425,54 +511,52 @@ main > h1 {
 
 .info-sede small {
     font-size: 13px;
-    color: #555555;
+    color: var(--cinza);
 }
 
-.foto-sede {
-    aspect-ratio: 16 / 9;
-    background: #F2F2F2;
-    border-bottom: 1px dashed #9E9E9E;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #555555;
-    font-size: 14px;
-}
-
-.foto-sede img{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* --------- Sedes --------- */
-
+/* --------- Jogos --------- */
 .jogos-layout {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     align-items: start;
-    padding-top: 32px;
+    padding-top: 48px;
+    padding-bottom: 48px;
 }
 
 .lista-jogos {
     display: flex;
     flex-direction: column;
-    gap: 16px
+    gap: 16px;
+}
+
+.lista-jogos h1 {
+    font-size: 40px;
+    color: var(--verde-escuro);
+    border-left: 8px solid var(--amarelo);
+    padding-left: 16px;
 }
 
 .jogo {
     display: flex;
     align-items: center;
     gap: 16px;
-    border: 1px solid #BDBDBD;
+    background: var(--creme);
+    border-left: 6px solid var(--verde);
     border-radius: 12px;
     padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
 
+.jogo:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
 }
 
 .jogo .data {
-    background: #F2F2F2;
+    background: var(--verde);
+    color: #FFFFFF;
     border-radius: 8px;
     padding: 8px 16px;
     min-width: 72px;
@@ -487,7 +571,7 @@ main > h1 {
 
 .jogo .data span {
     font-size: 13px;
-    color: #555555;
+    color: var(--amarelo);
 }
 
 .jogo h2 {
@@ -500,14 +584,16 @@ main > h1 {
 }
 
 .palpite {
-    background: #F2F2F2;
+    background: var(--verde);
+    color: #FFFFFF;
     border-radius: 12px;
     padding: 20px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
 }
 
 .palpite .aviso {
     font-size: 13px;
-    color: #555555;
+    color: #E6F2EA;
     margin-bottom: 12px;
 }
 
@@ -530,9 +616,15 @@ main > h1 {
     background: #FFFFFF;
 }
 
+.palpite input:focus {
+    outline: 3px solid var(--amarelo);
+    border-color: var(--amarelo);
+}
+
 .palpite fieldset {
     background: #FFFFFF;
-    border: 1px solid #BDBDBD;
+    color: var(--texto);
+    border: 2px solid var(--amarelo);
     border-radius: 8px;
     padding: 12px;
     margin-top: 8px;
@@ -556,4 +648,74 @@ main > h1 {
     border: none;
     cursor: pointer;
     font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    background: var(--amarelo);
+    color: var(--texto);
+}
+
+.palpite button:hover {
+    background: #FFFFFF;
+}
+
+#msg-palpite {
+    margin-top: 8px;
+    font-weight: 600;
+    color: var(--amarelo);
+}
+
+/* --------- Footer --------- */
+footer {
+    background: var(--verde-escuro);
+    margin-top: 64px;
+}
+
+footer p {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    font-size: 14px;
+    color: #FFFFFF;
+}
+
+footer a {
+    color: var(--amarelo);
+}
+
+/* --------- Responsivo --------- */
+@media (max-width: 900px) {
+    .grade,
+    .grade-sedes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .jogos-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    #hero h1 {
+        font-size: 32px;
+    }
+
+    main > h1,
+    .lista-jogos h1 {
+        font-size: 30px;
+    }
+
+    #contagem strong {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 520px) {
+    .grade,
+    .grade-sedes {
+        grid-template-columns: 1fr;
+    }
+
+    .placar {
+        grid-template-columns: 1fr;
+    }
 }
