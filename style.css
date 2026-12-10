@@ -350,7 +350,7 @@ main > h1 {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
 }
 
 .chip {
@@ -375,14 +375,15 @@ main > h1 {
 
 .filtros label {
     display: block;
-    margin-bottom: 6px;
+    margin-top: 24px;
+    margin-bottom: 8px;
     font-size: 14px;
     font-weight: 600;
 }
 
 .busca-linha {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
@@ -392,8 +393,8 @@ main > h1 {
     display: block;
     width: 100%;
     max-width: 320px;
-    padding: 8px 12px;
-    border: 1px solid #AAAAAA;
+    padding: 10px 14px;
+    border: 1px solid #bdbdbd;
     border-radius: 6px;
 }
 
@@ -406,6 +407,7 @@ main > h1 {
     margin: 0;
     font-weight: 600;
     color: var(--verde-escuro);
+    padding-bottom: 8px;
 }
 
 .grade {
@@ -631,9 +633,15 @@ main > h1 {
 }
 
 .palpite legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 10px;
+
     font-size: 14px;
-    font-weight: 600;
-    padding: 0 6px;
+    font-weight: 700;
+    padding: 0;
+    background: none;
+    color: var(--verde-escuro);
 }
 
 .placar {
