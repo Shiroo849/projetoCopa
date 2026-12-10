@@ -436,3 +436,19 @@ main > h1 {
     height: 100%;
     object-fit: cover;
 }
+
+/* --------- Sedes --------- */
+
+.jogos-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+    padding-top: 32px;
+}
+
+.lista-jogos {
+    display: flex;
+    flex-direction: column;
+    gap: 16px
+}
