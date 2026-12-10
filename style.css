@@ -303,6 +303,14 @@ footer a {
     .grade-sedes { grid-template-columns: 1fr; }
 }
 
+@media (max-width: 900px) {
+    .jogos-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+    .placar { grid-template-columns: 1fr; }
+}
+
 /* ---------- Seleções Classificadas ---------- */
 
 .filtros {
