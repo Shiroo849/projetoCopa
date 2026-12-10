@@ -521,3 +521,31 @@ main > h1 {
     border-radius: 6px;
     background: #FFFFFF;
 }
+
+.palpite fieldset {
+    background: #FFFFFF;
+    border: 1px solid #BDBDBD;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 8px;
+}
+
+.palpite legend {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 0 6px;
+}
+
+.placar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.palpite button {
+    align-self: flex-start;
+    margin-top: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+}
