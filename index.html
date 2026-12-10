@@ -137,5 +137,61 @@
     setInterval(atualizarContador, 1000);
  </script>
 
+<script>
+const selecoes = [
+  { nome: "Brasil", confederacao: "Conmebol", bandeira: "" },
+  { nome: "Japão", confederacao: "AFC", bandeira: "" },
+  { nome: "Nigéria", confederacao: "CAF", bandeira: "" },
+  { nome: "Estados Unidos", confederacao: "Concacaf", bandeira: "" },
+  { nome: "Nova Zelândia", confederacao: "OFC", bandeira: "" },
+  { nome: "Espanha", confederacao: "UEFA", bandeira: "" },
+  { nome: "Inglaterra", confederacao: "UEFA", bandeira: "" },
+  { nome: "Argentina", confederacao: "Conmebol", bandeira: "" }
+];
+
+let confAtual = "Todas";
+
+const grade = document.getElementById("grade");
+const busca = document.getElementById("busca");
+const contador = document.getElementById("contador");
+
+function render() {
+  const texto = busca.value.trim().toLowerCase();
+
+  const lista = selecoes.filter(s =>
+    (confAtual === "Todas" || s.confederacao === confAtual) &&
+    s.nome.toLowerCase().includes(texto)
+  );
+
+  grade.innerHTML = lista.map(s => `
+    <article class="card">
+      <div class="bandeira">
+        ${s.bandeira
+          ? `<img src="${s.bandeira}" alt="Bandeira de ${s.nome}">`
+          : "Bandeira ou sigla"}
+      </div>
+      <h3>${s.nome}</h3>
+      <small>${s.confederacao}</small>
+    </article>
+  `).join("");
+
+  contador.textContent = `Mostrando ${lista.length} seleções`;
+}
+
+document.getElementById("botoes").addEventListener("click", e => {
+  const botao = e.target.closest(".chip");
+  if (!botao) return;
+  document.querySelector(".chip.ativo").classList.remove("ativo");
+  botao.classList.add("ativo");
+  confAtual = botao.dataset.conf;
+  render();
+});
+
+busca.addEventListener("input", render);
+
+render();
+
+</script>
+
 </body>
 </html>
