@@ -295,6 +295,14 @@ footer a {
   }
 }
 
+@media (max-width: 900px) {
+    .grade-sedes { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 520px) {
+    .grade-sedes { grid-template-columns: 1fr; }
+}
+
 /* ---------- Seleções Classificadas ---------- */
 
 .filtros {
