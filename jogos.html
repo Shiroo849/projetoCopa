@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+<header>
+  <div>
+    <a href="index.html">Copa Feminina 2027</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="selecoes.html">Seleções</a></li>
+        <li><a href="sedes.html">Sedes</a></li>
+        <li><a href="jogos.html" aria-current="page">Jogos</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+    <main class="jogos-layout">
+        <section class="lista-jogos">
+            <h1>Jogos do Brasil</h1>
+            <p>Fase de grupos. As adversárias saem no sorteio.</p>
+
+            <article class="jogo">
+                <div class="data"><string>24</string><span>jun</span></div>
+                <div>
+                    <h2>Brasil x Holanda</h2>
+                    <p>Rio de Janeiro · Maracanã · jogo de abertura</p>
+                </div>
+            </article>
+
+            <article class="jogo">
+            <article class="jogo">
+                <div class="data"><strong>29</strong><span>jun</span></div>
+                <div>
+                    <h2>Brasil x Noruega</h2>
+                    <p>São Paulo · Neo Química Arena · 2ª rodada</p>
+
+            </article>
+
+            <article class="jogo">
+            <div class="data"><strong>04</strong><span>jul</span></div>
+            <div>
+                <h2>Brasil x Suécia</h2>
+                <p>Brasília · Estádio Nacional · 3ª rodada</p>
+            </div>
+         </article>
+        </section>
+        
+        <section class="palpite">
+        <h2>Deixe seu palpite</h2>
+        <p class="aviso">Campos com * são obrigatórios.</p>
+
+        <form>
+            <label for="nome">Nome *</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" name="email" required>
+            
+        <fieldset>
+            <legend>Brasil x Holanda · 24/06</legend>
+            <div class="placar">
+            </div>
+            <label for="g1-adv">Gols do Brasil</label>
+            <input type="number" id="g1-br" name="g1-br" mn="0">
+        </div>
+        <div>
+            <label for="g1-adv">Gols da adversária</label>
+            <input type="number" id="g1-adv" name="g1-adv" min="0">
+        </div>
+        </div>
+        </fieldset>
+        
+        
+
+        <fieldset>
+            <legend>Brasil x Noruega · 29/06</legend>
+            <div class="placar">
+            </div>
+            <label for="g1-adv">Gols do Brasil</label>
+            <input type="number" id="g1-br" name="g1-br" mn="0">
+        </div>
+        <div>
+            <label for="g1-adv">Gols da adversária</label>
+            <input type="number" id="g1-adv" name="g1-adv" min="0">
+        </div>
+        </div>
+        </fieldset>
+
+
+
+        <fieldset>
+            <legend>Brasil x Suécia · 04/07</legend>
+            <div class="placar">
+            </div>
+            <label for="g1-adv">Gols do Brasil</label>
+            <input type="number" id="g1-br" name="g1-br" mn="0">
+        </div>
+        <div>
+            <label for="g1-adv">Gols da adversária</label>
+            <input type="number" id="g1-adv" name="g1-adv" min="0">
+        </div>
+        </div>
+        </fieldset>
+
+
+        
+
+            <button type="submit" class="btn-primary">Enviar palpite</button>
+        </form>
+    </section>
+       </main>
+
+    <footer>
+    <p>
+        Fontes dos Dados
+        <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA</a>
+        <a href="https://www.cbf.com.br" target="_blank" rel="noopener noreferrer">CBF</a>
+    </p>
+  </footer>
+    
+</body>
+</html>

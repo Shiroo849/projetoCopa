@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+    <div>
+      <a href="#">Copa Feminina 2027</a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="selecoes.html">Seleções</a></li>
+          <li><a href="sedes.html" aria-current="page">Sedes</a></li>
+          <li><a href="jogos.html">Jogos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main>
+        <h1>Cidades-sede</h1>
+        <p>Oito cidades, em quatro regiões do país, recebem os jogos</p>
+
+        <section id="sedes" class="grade-sedes"></section>
+    </main>
+
+    <footer>
+    <p>
+        Fontes dos Dados
+        <a href="https://www.fifa.com" target="_blank" rel="noopener noreferrer">FIFA</a>
+        <a href="https://www.cbf.com.br" target="_blank" rel="noopener noreferrer">CBF</a>
+    </p>
+  </footer>
+
+  <script>
+    const sedes = [
+        {cidade: "Belo Horizonte", estadio: "Mineirão", foto: "Web/img/Mineirão.jpg.jpeg"},
+        { cidade: "Brasília", estadio: "Estádio Nacional", foto: "Web/img/brasilia.jpg" },
+        { cidade: "Fortaleza", estadio: "Arena Castelão", foto: "Web/img/castelao.jpg" },
+        { cidade: "Porto Alegre", estadio: "Beira-Rio", foto: "Web/img/beirario.jpg" },
+        { cidade: "Recife", estadio: "Arena de Pernambuco", foto: "Web/img/MelhorDoBrasil.jpeg" },
+        { cidade: "Rio de Janeiro", estadio: "Maracanã", foto: "Web/img/Maracana.jpg" },
+        { cidade: "Salvador", estadio: "Arena Fonte Nova", foto: "Web/img/Fv.jpeg" },
+        { cidade: "São Paulo", estadio: "Neo Química Arena", foto: "Web/img/vaicorintia.jpeg" }
+
+    ];
+
+    document.getElementById("sedes").innerHTML = sedes.map(s => `
+        <article class="card-sede">
+            <div class="foto-sede">
+                ${s.foto
+                ? `<img src="${s.foto}" alt="Foto do ${s.estadio}">`
+                : "Foto do estádio"}
+            </div>
+            <div class="info-sede">
+            <h2>${s.cidade}</h2>
+            <p>${s.estadio}</p>
+            <small>[Capacidade] · [Jogos na sede]</small>
+      </div>
+    </article>
+  `).join("");
+  </script>
+    
+</body>
+</html>
